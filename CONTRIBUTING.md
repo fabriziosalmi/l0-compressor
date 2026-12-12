@@ -74,6 +74,13 @@ npm install
 npm run docs:build
 ```
 
+## Releases
+
+The release commit changes the version in `Cargo.toml`, adds its dated section to
+`CHANGELOG.md` and then runs `python3 scripts/sync_citation.py`, which moves
+`CITATION.cff` to that version and day. CI checks it, and the release workflow
+refuses a tag that `CITATION.cff` does not name.
+
 ## Pull Request Guidelines
 
 1. **Keep commits squashed/clean**: Keep the commit history descriptive.

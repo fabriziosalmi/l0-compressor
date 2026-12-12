@@ -10,8 +10,21 @@ permissions:
   contents: write
 
 jobs:
+  # The tagged tree is what people cite, and the binaries report the version in
+  # Cargo.toml. A pre-release has no section in CHANGELOG.md, so it is not compared.
+  citation:
+    name: CITATION.cff names this tag
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - if: ${{ !contains(github.ref_name, '-') }}
+        run: python3 scripts/sync_citation.py --check "$GITHUB_REF_NAME"
+
   build:
     name: ${{ matrix.target }}
+    needs: citation
     runs-on: ${{ matrix.os }}
     # Serialize the matrix so the three `softprops/action-gh-release@v2`
     # invocations don't race each other on release creation — that race

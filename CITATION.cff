@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+type: software
+message: "If you use l0-compressor in research, benchmarks, or production documentation, please cite it as below."
+title: "l0-compressor"
+abstract: "l0-comp compresses any command's output with generic, format-aware filters instead of maintaining a parser per tool."
+authors:
+  - family-names: "Salmi"
+    given-names: "Fabrizio"
+    alias: "fabriziosalmi"
+repository-code: "https://github.com/fabriziosalmi/l0-compressor"
+url: "https://github.com/fabriziosalmi/l0-compressor"
+license: "MIT"
+version: "0.3.1"
+date-released: "2026-10-03"
+keywords:
+  - "cli"
+  - "developer-tools"
+  - "llm"
+  - "rust"
+  - "output-compression"
+  - "artificial-intelligence"
+  - "open-source"
