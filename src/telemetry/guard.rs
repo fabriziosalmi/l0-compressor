@@ -63,10 +63,7 @@ pub(crate) fn is_llm_environment() -> bool {
             return true;
         }
     }
-    if std::env::var("VSCODE_GIT_IPC_HANDLE").is_ok() || std::env::var("VSCODE_PORT").is_ok() {
-        return true;
-    }
-    false
+    std::env::var("VSCODE_GIT_IPC_HANDLE").is_ok() || std::env::var("VSCODE_PORT").is_ok()
 }
 
 /// Parse a boolean-ish environment value, e.g. for `L0_COMPRESSOR_GUARD`.
