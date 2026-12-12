@@ -9,14 +9,9 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 fn get_t_bin() -> PathBuf {
-    let mut exe = std::env::current_exe().expect("failed to get current exe");
-    // target/debug/deps/integration-...
-    exe.pop(); // pop filename
-    if exe.file_name().and_then(|s| s.to_str()) == Some("deps") {
-        exe.pop(); // pop deps
-    }
-    exe.push("l0-compressor");
-    exe
+    // Cargo says where it put the binary. Deriving it from the path of the test
+    // executable fails with Cargo 1.100, which puts those outside `deps`.
+    PathBuf::from(env!("CARGO_BIN_EXE_l0-compressor"))
 }
 
 fn wait_timeout(mut child: Child, timeout: Duration) -> Result<ExitStatus, String> {
